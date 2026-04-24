@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🍒 小江到府洗頭｜服務確認單</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fdf6ee;
+    --warm-brown: #6b4c3b;
+    --rose: #c9727a;
+    --blush: #f0d5d5;
+    --gold: #c8973a;
+    --deep: #3a2318;
+    --light-rose: #fce8e8;
+    --border: #e8cfc0;
+    --green: #6dba8a;
+    --green-bg: #edf7f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--cream);
+    font-family: 'Noto Sans TC', sans-serif;
+    color: var(--deep);
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+
+/* HEADER */
+.header {
+background: linear-gradient(135deg, #6b4c3b 0%, #9c6b58 50%, #c9727a 100%);
+padding: 36px 24px 28px;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+.header::before {
+content: ‘’; position: absolute; top: -30px; right: -30px;
+width: 120px; height: 120px; background: rgba(255,255,255,0.06); border-radius: 50%;
+}
+.header::after {
+content: ‘’; position: absolute; bottom: -20px; left: -20px;
+width: 80px; height: 80px; background: rgba(255,255,255,0.05); border-radius: 50%;
+}
+.header-emoji { font-size: 2rem; display: block; margin-bottom: 8px; }
+.header h1 {
+font-family: ‘Noto Serif TC’, serif; font-size: 1.5rem;
+color: #fff; font-weight: 700; letter-spacing: 0.05em;
+}
+.header p { color: rgba(255,255,255,0.8); font-size: 0.78rem; margin-top: 6px; }
+
+/* LAYOUT */
+.main { padding: 20px 18px; max-width: 600px; margin: 0 auto; }
+.card {
+background: #fff; border-radius: 16px; border: 1.5px solid var(–border);
+padding: 22px 20px; margin-bottom: 16px;
+box-shadow: 0 2px 12px rgba(107,76,59,0.07);
+}
+.card-title {
+font-family: ‘Noto Serif TC’, serif; font-size: 0.95rem; font-weight: 700;
+color: var(–warm-brown); display: flex; align-items: center; gap: 8px;
+margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1.5px solid var(–blush);
+}
+.card-title .icon {
+width: 28px; height: 28px; background: var(–blush); border-radius: 8px;
+display: flex; align-items: center; justify-content: center; font-size: 0.9rem;
+}
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* FIELDS */
+.field { margin-bottom: 14px; }
+.field > label {
+display: block; font-size: 0.78rem; font-weight: 500;
+color: var(–warm-brown); margin-bottom: 6px; letter-spacing: 0.02em;
+}
+.field input[type=“text”], .field input[type=“date”], .field textarea {
+width: 100%; padding: 11px 14px; border: 1.5px solid var(–border);
+border-radius: 10px; font-size: 0.9rem; font-family: ‘Noto Sans TC’, sans-serif;
+color: var(–deep); background: var(–cream); outline: none;
+transition: border-color 0.2s; -webkit-appearance: none;
+}
+.field input:focus, .field textarea:focus { border-color: var(–rose); background: #fff; }
+.field textarea { resize: none; height: 72px; }
+
+/* OPTIONS */
+.option-group { display: flex; flex-direction: column; gap: 8px; }
+.option-item {
+display: flex; align-items: center; gap: 10px;
+background: var(–cream); border: 1.5px solid var(–border);
+border-radius: 10px; padding: 11px 14px; cursor: pointer;
+transition: all 0.2s; -webkit-tap-highlight-color: transparent;
+}
+.option-item:has(input:checked) { background: var(–light-rose); border-color: var(–rose); }
+.option-item input { accent-color: var(–rose); width: 18px; height: 18px; flex-shrink: 0; }
+.option-label { font-size: 0.88rem; flex: 1; color: var(–deep); }
+.option-price { font-size: 0.88rem; font-weight: 600; color: var(–rose); }
+
+/* PRICE BOX */
+.price-box {
+background: linear-gradient(135deg, var(–blush) 0%, var(–light-rose) 100%);
+border-radius: 12px; padding: 16px 18px; margin-top: 8px;
+}
+.price-row {
+display: flex; justify-content: space-between;
+font-size: 0.85rem; color: var(–warm-brown); padding: 4px 0;
+}
+.price-row.total {
+font-size: 1.1rem; font-weight: 700; color: var(–rose);
+border-top: 1.5px solid rgba(201,114,122,0.3); margin-top: 8px; padding-top: 10px;
+}
+
+/* CHECKLIST */
+.check-list { display: flex; flex-direction: column; gap: 8px; }
+.check-item {
+display: flex; align-items: center; gap: 10px;
+padding: 10px 14px; background: var(–cream);
+border: 1.5px solid var(–border); border-radius: 10px;
+cursor: pointer; -webkit-tap-highlight-color: transparent; transition: all 0.2s;
+}
+.check-item.checked { background: var(–green-bg); border-color: var(–green); }
+.check-item input[type=“checkbox”] { accent-color: var(–green); width: 20px; height: 20px; flex-shrink: 0; }
+.check-text { font-size: 0.85rem; color: var(–deep); flex: 1; line-height: 1.4; }
+
+/* NOTICE */
+.notice {
+background: #fffbf0; border: 1.5px solid var(–gold);
+border-radius: 12px; padding: 14px 16px;
+font-size: 0.78rem; color: #7a5a20; line-height: 1.8; margin-bottom: 4px;
+}
+.notice strong { color: var(–gold); }
+
+/* SIGNATURE */
+.sig-area {
+border: 1.5px dashed var(–border); border-radius: 12px;
+height: 130px; background: var(–cream);
+position: relative; overflow: hidden; cursor: crosshair; touch-action: none;
+}
+.sig-placeholder {
+position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+font-size: 0.78rem; color: #bbb; pointer-events: none; text-align: center; line-height: 1.6;
+}
+.sig-canvas { width: 100%; height: 100%; display: block; }
+.sig-clear {
+margin-top: 8px; font-size: 0.75rem; color: var(–rose);
+background: none; border: none; cursor: pointer; text-decoration: underline; padding: 2px 0;
+}
+
+/* BUTTONS */
+.btn-primary {
+width: 100%; padding: 16px;
+background: linear-gradient(135deg, var(–warm-brown) 0%, var(–rose) 100%);
+color: #fff; border: none; border-radius: 14px;
+font-family: ‘Noto Serif TC’, serif; font-size: 1rem; font-weight: 700;
+letter-spacing: 0.08em; cursor: pointer; margin-top: 8px;
+box-shadow: 0 4px 16px rgba(201,114,122,0.35);
+-webkit-tap-highlight-color: transparent; transition: opacity 0.15s;
+}
+.btn-primary:active { opacity: 0.88; }
+.btn-green {
+width: 100%; padding: 16px;
+background: linear-gradient(135deg, #3d7a5c 0%, var(–green) 100%);
+color: #fff; border: none; border-radius: 14px;
+font-family: ‘Noto Serif TC’, serif; font-size: 1rem; font-weight: 700;
+letter-spacing: 0.08em; cursor: pointer; margin-top: 12px;
+box-shadow: 0 4px 16px rgba(109,186,138,0.35);
+-webkit-tap-highlight-color: transparent; transition: opacity 0.15s;
+}
+.btn-green:active { opacity: 0.88; }
+.btn-gray {
+width: 100%; padding: 16px;
+background: linear-gradient(135deg, #888 0%, #aaa 100%);
+color: #fff; border: none; border-radius: 14px;
+font-family: ‘Noto Serif TC’, serif; font-size: 1rem; font-weight: 700;
+letter-spacing: 0.08em; cursor: pointer; margin-top: 10px;
+-webkit-tap-highlight-color: transparent; transition: opacity 0.15s;
+}
+.btn-gray:active { opacity: 0.88; }
+
+/* SUCCESS SCREEN */
+#successScreen { display: none; }
+.success-header {
+background: linear-gradient(135deg, #3d7a5c 0%, var(–green) 100%);
+padding: 40px 24px 30px; text-align: center; color: #fff;
+}
+.success-header .big-emoji { font-size: 3.5rem; display: block; margin-bottom: 12px; }
+.success-header h2 { font-family: ‘Noto Serif TC’, serif; font-size: 1.4rem; font-weight: 700; }
+.success-header p { font-size: 0.8rem; margin-top: 6px; opacity: 0.85; }
+
+/* PDF PREVIEW */
+.pdf-preview {
+background: #fff; margin: 20px 18px;
+border-radius: 16px; border: 1.5px solid var(–border);
+overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+.pdf-preview-header {
+background: linear-gradient(135deg, #6b4c3b, #c9727a);
+padding: 20px 22px; color: #fff; text-align: center;
+}
+.pdf-preview-header h3 { font-family: ‘Noto Serif TC’, serif; font-size: 1.1rem; font-weight: 700; }
+.pdf-preview-header p { font-size: 0.75rem; opacity: 0.8; margin-top: 4px; }
+.pdf-body { padding: 20px 22px; }
+.pdf-section-title {
+font-family: ‘Noto Serif TC’, serif; font-size: 0.8rem; font-weight: 700;
+color: var(–warm-brown); margin: 16px 0 8px;
+padding-bottom: 4px; border-bottom: 1.5px solid var(–blush);
+}
+.pdf-row {
+display: flex; justify-content: space-between; align-items: flex-start;
+padding: 8px 0; border-bottom: 1px solid #f5ece4; font-size: 0.85rem;
+}
+.pdf-row:last-child { border-bottom: none; }
+.pdf-label { color: #aaa; font-size: 0.75rem; min-width: 80px; flex-shrink: 0; }
+.pdf-value { color: var(–deep); font-weight: 500; text-align: right; flex: 1; }
+.pdf-total-box {
+background: var(–light-rose); border-radius: 10px; padding: 14px 18px;
+margin: 12px 0; display: flex; justify-content: space-between; align-items: center;
+}
+.pdf-total-label { font-size: 0.88rem; color: var(–warm-brown); }
+.pdf-total-amount { font-size: 1.4rem; font-weight: 700; color: var(–rose); font-family: ‘Noto Serif TC’, serif; }
+.pdf-check { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; font-size: 0.82rem; color: var(–deep); }
+.pdf-check .chk { color: var(–green); font-size: 1rem; flex-shrink: 0; }
+.sig-preview-wrap {
+border: 1.5px solid var(–border); border-radius: 10px;
+overflow: hidden; height: 100px; background: var(–cream); margin-top: 6px;
+}
+.sig-preview-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.pdf-footer {
+background: var(–cream); padding: 12px 22px; text-align: center;
+font-size: 0.7rem; color: #bbb; border-top: 1px solid var(–border);
+}
+.action-area { padding: 0 18px 30px; }
+
+/* PRINT */
+@media print {
+body { background: #fff; padding: 0; }
+#formMain, .success-header, .action-area { display: none !important; }
+#successScreen { display: block !important; }
+.pdf-preview { margin: 0; border-radius: 0; border: none; box-shadow: none; }
+@page { margin: 12mm; size: A4; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- ========== FORM ========== -->
+
+<div id="formMain">
+  <div class="header">
+    <span class="header-emoji">🍒</span>
+    <h1>小江到府洗頭｜服務確認單</h1>
+    <p>請客人確認服務內容與到場後財物狀況</p>
+  </div>
+
+  <div class="main">
+
+```
+<!-- 基本資料 -->
+<div class="card">
+  <div class="card-title"><span class="icon">📋</span>基本資料</div>
+  <div class="two-col">
+    <div class="field">
+      <label>服務日期</label>
+      <input type="date" id="serviceDate">
+    </div>
+    <div class="field">
+      <label>客人姓氏</label>
+      <input type="text" id="clientName" placeholder="例：陳" maxlength="6">
+    </div>
+  </div>
+  <div class="field">
+    <label>服務方式</label>
+    <div class="option-group">
+      <label class="option-item">
+        <input type="radio" name="washType" value="坐洗">
+        <span class="option-label">坐洗</span>
+      </label>
+      <label class="option-item">
+        <input type="radio" name="washType" value="躺洗（含自備躺椅）">
+        <span class="option-label">躺洗（含自備躺椅）</span>
+      </label>
+    </div>
+  </div>
+</div>
+
+<!-- 服務項目 -->
+<div class="card">
+  <div class="card-title"><span class="icon">💇</span>服務項目與金額</div>
+
+  <div class="field">
+    <label>洗頭方案（擇一）</label>
+    <div class="option-group">
+      <label class="option-item">
+        <input type="radio" name="hairPkg" value="150" data-label="純洗頭（不分長度，無沖無吹）" onchange="calcPrice()">
+        <span class="option-label">純洗頭（不分長度，無沖無吹）</span>
+        <span class="option-price">$150</span>
+      </label>
+      <label class="option-item">
+        <input type="radio" name="hairPkg" value="200" data-label="洗頭＋沖頭＋吹乾 · 肩膀以上" onchange="calcPrice()">
+        <span class="option-label">洗頭＋沖頭＋吹乾 · 肩膀以上</span>
+        <span class="option-price">$200</span>
+      </label>
+      <label class="option-item">
+        <input type="radio" name="hairPkg" value="250" data-label="洗頭＋沖頭＋吹乾 · 肩膀以下" onchange="calcPrice()">
+        <span class="option-label">洗頭＋沖頭＋吹乾 · 肩膀以下</span>
+        <span class="option-price">$250</span>
+      </label>
+      <label class="option-item">
+        <input type="radio" name="hairPkg" value="280" data-label="洗頭＋沖頭＋吹乾 · 肩膀以下及腰" onchange="calcPrice()">
+        <span class="option-label">洗頭＋沖頭＋吹乾 · 肩膀以下及腰</span>
+        <span class="option-price">$280</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>加購項目（可複選）</label>
+    <div class="option-group">
+      <label class="option-item">
+        <input type="checkbox" class="addon" value="20" data-label="潤絲" onchange="calcPrice()">
+        <span class="option-label">潤絲</span>
+        <span class="option-price">+$20</span>
+      </label>
+      <label class="option-item">
+        <input type="checkbox" class="addon" value="30" data-label="養髮液" onchange="calcPrice()">
+        <span class="option-label">養髮液</span>
+        <span class="option-price">+$30</span>
+      </label>
+      <label class="option-item">
+        <input type="checkbox" class="addon" value="150" data-label="夜間加成（22:00以後）" onchange="calcPrice()">
+        <span class="option-label">🌙 夜間加成（22:00 以後）</span>
+        <span class="option-price">+$150</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="price-box">
+    <div class="price-row"><span>基本方案</span><span id="dispBase">－</span></div>
+    <div class="price-row" id="addonsRow" style="display:none"><span>加購項目</span><span id="dispAddons"></span></div>
+    <div class="price-row total"><span>本次合計</span><span id="dispTotal">未選擇</span></div>
+  </div>
+</div>
+
+<!-- 使用產品 -->
+<div class="card">
+  <div class="card-title"><span class="icon">🧴</span>使用產品</div>
+  <div class="option-group">
+    <label class="option-item">
+      <input type="radio" name="product" value="小江自備（免額外付費）">
+      <span class="option-label">小江自備（免額外付費）</span>
+    </label>
+    <label class="option-item">
+      <input type="radio" name="product" value="客人自備">
+      <span class="option-label">客人自備</span>
+    </label>
+  </div>
+</div>
+
+<!-- 財物確認 -->
+<div class="card">
+  <div class="card-title"><span class="icon">🏠</span>財物確認</div>
+  <div class="notice">
+    <strong>⚠️ 請仔細確認後逐項打勾：</strong><br>
+    服務結束並簽署本確認單後，若事後反應物品遺失或毀損，本服務恕不負損害賠償責任。
+  </div>
+  <br>
+  <div class="check-list" id="propChecks">
+    <label class="check-item"><input type="checkbox" onchange="tickCheck(this)"><span class="check-text">現金、貴重物品已於服務前自行收妥</span></label>
+    <label class="check-item"><input type="checkbox" onchange="tickCheck(this)"><span class="check-text">珠寶飾品已於服務前自行收妥</span></label>
+    <label class="check-item"><input type="checkbox" onchange="tickCheck(this)"><span class="check-text">易碎物品已於服務前自行收妥</span></label>
+    <label class="check-item"><input type="checkbox" onchange="tickCheck(this)"><span class="check-text">服務結束後，已確認家中財物無遺失或毀損</span></label>
+    <label class="check-item"><input type="checkbox" onchange="tickCheck(this)"><span class="check-text">浴室環境（水漬、掉落髮絲等）非本服務清潔範圍，我已了解</span></label>
+  </div>
+</div>
+
+<!-- 錄影同意 -->
+<div class="card">
+  <div class="card-title"><span class="icon">📹</span>錄影說明確認</div>
+  <div class="notice">
+    小江服務期間將全程配戴隨身攝影機錄影，影像<strong>僅供工作紀錄及釐清責任使用</strong>，嚴禁對外公開或商業營利。影像均妥善加密保存，除法律訴訟需求外絕不提供第三方。離開現場後即停止錄影。
+  </div>
+  <br>
+  <div class="check-list" id="videoChecks">
+    <label class="check-item"><input type="checkbox" onchange="tickCheck(this)"><span class="check-text">我已閱讀並同意全程錄影說明</span></label>
+  </div>
+</div>
+
+<!-- 備註 -->
+<div class="card">
+  <div class="card-title"><span class="icon">📝</span>備註（選填）</div>
+  <div class="field">
+    <textarea id="notes" placeholder="如有特殊需求或其他說明，請填寫於此..."></textarea>
+  </div>
+</div>
+
+<!-- 簽名 -->
+<div class="card">
+  <div class="card-title"><span class="icon">✍️</span>客人簽名確認</div>
+  <p style="font-size:0.78rem;color:#aaa;margin-bottom:10px;">請於下方以手指簽名，代表您已閱讀並同意上述所有事項。</p>
+  <div class="sig-area" id="sigArea">
+    <canvas id="sigCanvas" class="sig-canvas"></canvas>
+    <div class="sig-placeholder" id="sigHint">👆 請於此處簽名</div>
+  </div>
+  <button class="sig-clear" onclick="clearSig()">清除重簽</button>
+</div>
+
+<button class="btn-primary" onclick="submitForm()">✔ 確認送出</button>
+```
+
+  </div>
+</div>
+
+<!-- ========== SUCCESS + PDF PREVIEW ========== -->
+
+<div id="successScreen">
+  <div class="success-header">
+    <span class="big-emoji">✅</span>
+    <h2>服務確認完成！</h2>
+    <p>請點下方按鈕，將本次紀錄儲存為 PDF</p>
+  </div>
+
+  <div class="pdf-preview" id="pdfDoc">
+    <div class="pdf-preview-header">
+      <h3>🍒 小江到府洗頭｜服務確認單</h3>
+      <p id="pdfStamp"></p>
+    </div>
+    <div class="pdf-body">
+
+```
+  <div class="pdf-section-title">📋 基本資料</div>
+  <div class="pdf-row"><span class="pdf-label">服務日期</span><span class="pdf-value" id="rDate"></span></div>
+  <div class="pdf-row"><span class="pdf-label">客人姓氏</span><span class="pdf-value" id="rName"></span></div>
+  <div class="pdf-row"><span class="pdf-label">服務方式</span><span class="pdf-value" id="rWash"></span></div>
+
+  <div class="pdf-section-title">💇 服務項目</div>
+  <div class="pdf-row"><span class="pdf-label">洗頭方案</span><span class="pdf-value" id="rPkg"></span></div>
+  <div class="pdf-row" id="rAddonsRow"><span class="pdf-label">加購項目</span><span class="pdf-value" id="rAddons"></span></div>
+  <div class="pdf-row"><span class="pdf-label">使用產品</span><span class="pdf-value" id="rProduct"></span></div>
+
+  <div class="pdf-total-box">
+    <span class="pdf-total-label">本次服務合計</span>
+    <span class="pdf-total-amount" id="rTotal"></span>
+  </div>
+
+  <div class="pdf-section-title">🏠 財物確認</div>
+  <div id="rPropChecks"></div>
+
+  <div class="pdf-section-title">📹 錄影同意</div>
+  <div class="pdf-check"><span class="chk">✓</span><span>我已閱讀並同意全程錄影說明</span></div>
+
+  <div id="rNotesWrap" style="display:none">
+    <div class="pdf-section-title">📝 備註</div>
+    <div style="font-size:0.82rem;line-height:1.7;padding:4px 0" id="rNotes"></div>
+  </div>
+
+  <div class="pdf-section-title">✍️ 客人簽名</div>
+  <div class="sig-preview-wrap"><img id="rSig" src="" alt="客人簽名"></div>
+
+</div>
+<div class="pdf-footer">本確認單由客人親筆簽名確認，服務結束當下簽署，具服務同意書效力。</div>
+```
+
+  </div>
+
+  <div class="action-area">
+    <button class="btn-green" onclick="exportPDF()">📄 匯出 PDF 儲存</button>
+    <button class="btn-gray" onclick="resetForm()">＋ 新增下一位客人</button>
+  </div>
+</div>
+
+<script>
+  // --- Init ---
+  document.getElementById('serviceDate').valueAsDate = new Date();
+
+  // --- Price calc ---
+  function calcPrice() {
+    const pkg = document.querySelector('input[name="hairPkg"]:checked');
+    const addons = [...document.querySelectorAll('.addon')].filter(c => c.checked);
+    const base = pkg ? parseInt(pkg.value) : 0;
+    const add  = addons.reduce((s,c) => s + parseInt(c.value), 0);
+    document.getElementById('dispBase').textContent  = pkg ? '$'+base : '－';
+    if (add > 0) {
+      document.getElementById('addonsRow').style.display = 'flex';
+      document.getElementById('dispAddons').textContent  = '+$'+add;
+    } else {
+      document.getElementById('addonsRow').style.display = 'none';
+    }
+    document.getElementById('dispTotal').textContent = pkg ? '$'+(base+add) : '未選擇';
+  }
+
+  // --- Tick check style ---
+  function tickCheck(el) {
+    el.closest('.check-item').classList.toggle('checked', el.checked);
+  }
+
+  // --- Signature ---
+  const canvas = document.getElementById('sigCanvas');
+  const ctx    = canvas.getContext('2d');
+  const sigArea = document.getElementById('sigArea');
+  let drawing = false, hasSig = false;
+
+  function resizeCanvas() {
+    const dpr  = window.devicePixelRatio || 1;
+    const rect = sigArea.getBoundingClientRect();
+    canvas.width  = rect.width  * dpr;
+    canvas.height = rect.height * dpr;
+    canvas.style.width  = rect.width  + 'px';
+    canvas.style.height = rect.height + 'px';
+    ctx.scale(dpr, dpr);
+  }
+  window.addEventListener('resize', resizeCanvas);
+  setTimeout(resizeCanvas, 150);
+
+  function pos(e) {
+    const r = canvas.getBoundingClientRect();
+    return e.touches
+      ? { x: e.touches[0].clientX - r.left, y: e.touches[0].clientY - r.top }
+      : { x: e.clientX - r.left,             y: e.clientY - r.top };
+  }
+  canvas.addEventListener('mousedown',  e => { drawing=true; ctx.beginPath(); const p=pos(e); ctx.moveTo(p.x,p.y); });
+  canvas.addEventListener('touchstart', e => { e.preventDefault(); drawing=true; ctx.beginPath(); const p=pos(e); ctx.moveTo(p.x,p.y); }, {passive:false});
+  function onDraw(e) {
+    if (!drawing) return;
+    const p = pos(e);
+    ctx.lineWidth=2.5; ctx.lineCap='round'; ctx.strokeStyle='#3a2318';
+    ctx.lineTo(p.x,p.y); ctx.stroke();
+    hasSig = true;
+    document.getElementById('sigHint').style.display = 'none';
+  }
+  canvas.addEventListener('mousemove',  onDraw);
+  canvas.addEventListener('touchmove',  e => { e.preventDefault(); onDraw(e); }, {passive:false});
+  canvas.addEventListener('mouseup',  () => drawing=false);
+  canvas.addEventListener('touchend', () => drawing=false);
+
+  function clearSig() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    hasSig = false;
+    document.getElementById('sigHint').style.display = 'block';
+  }
+
+  // --- Format date ---
+  function fmtDate(v) {
+    if (!v) return '';
+    const [y,m,d] = v.split('-');
+    return `${y} 年 ${m} 月 ${d} 日`;
+  }
+
+  // --- Submit ---
+  function submitForm() {
+    const name = document.getElementById('clientName').value.trim();
+    const pkg  = document.querySelector('input[name="hairPkg"]:checked');
+    const allCB = document.querySelectorAll('.check-list input[type="checkbox"]');
+
+    if (!name)                              { alert('請填寫客人姓氏 😊'); return; }
+    if (!pkg)                               { alert('請選擇洗頭方案 💇'); return; }
+    if (![...allCB].every(c => c.checked)) { alert('請確認所有項目都已打勾 ✅'); return; }
+    if (!hasSig)                            { alert('請完成客人簽名 ✍️'); return; }
+
+    // Gather data
+    const date     = document.getElementById('serviceDate').value;
+    const washType = document.querySelector('input[name="washType"]:checked');
+    const addons   = [...document.querySelectorAll('.addon')].filter(c => c.checked);
+    const product  = document.querySelector('input[name="product"]:checked');
+    const notes    = document.getElementById('notes').value.trim();
+    const base     = parseInt(pkg.value);
+    const addAmt   = addons.reduce((s,c) => s+parseInt(c.value), 0);
+    const total    = base + addAmt;
+
+    // Fill PDF preview
+    document.getElementById('pdfStamp').textContent = fmtDate(date);
+    document.getElementById('rDate').textContent    = fmtDate(date);
+    document.getElementById('rName').textContent    = name + ' 先生／小姐';
+    document.getElementById('rWash').textContent    = washType ? washType.value : '未填寫';
+    document.getElementById('rPkg').textContent     = pkg.dataset.label + '　$' + base;
+    document.getElementById('rTotal').textContent   = '$' + total;
+    document.getElementById('rProduct').textContent = product ? product.value : '未選擇';
+
+    if (addons.length > 0) {
+      document.getElementById('rAddonsRow').style.display = 'flex';
+      document.getElementById('rAddons').textContent = addons.map(c=>c.dataset.label).join('、') + '　+$' + addAmt;
+    } else {
+      document.getElementById('rAddonsRow').style.display = 'none';
+    }
+
+    const propTexts = document.querySelectorAll('#propChecks .check-text');
+    document.getElementById('rPropChecks').innerHTML =
+      [...propTexts].map(t => `<div class="pdf-check"><span class="chk">✓</span><span>${t.textContent}</span></div>`).join('');
+
+    if (notes) {
+      document.getElementById('rNotesWrap').style.display = 'block';
+      document.getElementById('rNotes').textContent = notes;
+    } else {
+      document.getElementById('rNotesWrap').style.display = 'none';
+    }
+
+    document.getElementById('rSig').src = canvas.toDataURL('image/png');
+
+    // Switch screens
+    document.getElementById('formMain').style.display = 'none';
+    document.getElementById('successScreen').style.display = 'block';
+    window.scrollTo(0,0);
+  }
+
+  // --- Export PDF ---
+  function exportPDF() {
+    const orig = document.title;
+    const name = document.getElementById('clientName').value.trim();
+    const date = document.getElementById('serviceDate').value.replace(/-/g,'');
+    document.title = `小江服務確認單_${name}_${date}`;
+    window.print();
+    document.title = orig;
+  }
+
+  // --- Reset ---
+  function resetForm() {
+    document.getElementById('successScreen').style.display = 'none';
+    document.getElementById('formMain').style.display = 'block';
+    document.getElementById('clientName').value = '';
+    document.getElementById('notes').value = '';
+    document.getElementById('serviceDate').valueAsDate = new Date();
+    document.querySelectorAll('input[type="radio"]').forEach(r => r.checked=false);
+    document.querySelectorAll('input[type="checkbox"]').forEach(c => {
+      c.checked = false;
+      const item = c.closest('.check-item');
+      if (item) item.classList.remove('checked');
+    });
+    calcPrice();
+    clearSig();
+    window.scrollTo(0,0);
+  }
+</script>
+
+</body>
+</html>
